@@ -1,0 +1,32 @@
+const express = require("express");
+const app = express();
+
+
+const movies = [
+  { title: "Inception", year: 2010, genre: "Sci-Fi", ratings: [9, 8.5, 9.2] },
+  { title: "Interstellar", year: 2014, genre: "Sci-Fi", ratings: [9.5, 9.1] },
+  { title: "The Dark Knight", year: 2008, genre: "Action", ratings: [9.8, 9.6, 9.7] },
+  { title: "Parasite", year: 2019, genre: "Thriller", ratings: [8.9, 9.0] },
+  { title: "La La Land", year: 2016, genre: "Drama", ratings: [8.2, 8.5, 8.7] }
+]
+
+app.get("/average",(req,res) => {
+const name = req.query.title;
+  let sum = 0;
+  let ratings;
+  let avg;
+  for(let movie of movies){
+    if(movie.title === name){
+      ratings = movie.ratings;
+      for(let i=0;i<ratings.length;i++){
+      sum+=ratings[i];
+    }
+    avg = sum/ratings.length;
+    }
+  }
+  res.send(avg)
+})
+
+app.listen(3000, ()=>{
+  console.log("server is running");
+})

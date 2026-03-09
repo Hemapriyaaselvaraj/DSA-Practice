@@ -28,6 +28,26 @@ class SingleLinkedList {
     this.head = newNode;
   }
 
+  insertSpecificPos(pos, value) {
+    let newNode = new Node(value);
+    let current = this.head;
+    if (!this.head) {
+      return;
+    }
+    if (pos === 1) {
+      newNode.next = this.head;
+      this.head = newNode;
+      return;
+    }
+    for (let i = 1; i < pos - 1 && current; i++) {
+      current = current.next;
+    }
+    if (current) {
+      newNode.next = current.next;
+      current.next = newNode;
+    }
+  }
+
   size() {
     if (!this.head) {
       console.log("List is empty");
@@ -55,57 +75,107 @@ class SingleLinkedList {
     return -1;
   }
 
-  deleteFirst(){
-    if(!this.head){
-        return;
+  deleteFirst() {
+    if (!this.head) {
+      return;
     }
     this.head = this.head.next;
   }
 
-  deleteLast(){
-    if(!this.head){
-        return;
+  deleteLast() {
+    if (!this.head) {
+      return;
     }
-    if(!this.head.next){
-        this.head = null;
-        return;
+    if (!this.head.next) {
+      this.head = null;
+      return;
     }
     let current = this.head;
-    while(current.next.next != null){
-        current = current.next;
+    while (current.next.next != null) {
+      current = current.next;
     }
     current.next = null;
   }
 
-  deleteByValue(value){
-    if(!this.head){
-        return;
+  deleteByValue(value) {
+    if (!this.head) {
+      return;
     }
-    if(this.head.value === value){
-        this.head = this.head.next;
-        return;
+    if (this.head.value === value) {
+      this.head = this.head.next;
+      return;
     }
     let current = this.head;
-    while(current.next){
-        if(current.next.value === value){
-            current.next = current.next.next;
-            return;
-        }
-        current = current.next;
+    while (current.next) {
+      if (current.next.value === value) {
+        current.next = current.next.next;
+        return;
+      }
+      current = current.next;
     }
   }
 
-  reverseList(){
+  deleteSpecPos(pos) {
+    if (!this.head) {
+      return;
+    }
+    if (pos === 1) {
+      this.head = this.head.next;
+      return;
+    }
+    let current = this.head;
+    for (let i = 1; i < pos - 1 && current; i++) {
+      current = current.next;
+    }
+    if (current && current.next) {
+      current.next = current.next.next;
+    }
+  }
+
+  findMiddle(){
+    let count = 0;
+    let current = this.head;
     if(!this.head){
         return;
     }
+    while(current){
+        count++;
+        current=current.next;
+    }
+    current = this.head;
+    for(let i=1;i<=Math.floor(count/2);i++){
+        current = current.next;
+    }
+    return current;
+  }
+
+
+  //OR
+
+
+  findMid(){
+    let slow = this.head;
+    let fast = this.head;
+
+    while(fast && fast.next){
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    return slow;
+  }
+
+
+  reverseList() {
+    if (!this.head) {
+      return;
+    }
     let prev = null;
     let current = this.head;
-    while(current){
-        let next = current.next;
-        current.next = prev;
-        prev = current;
-        current = next;
+    while (current) {
+      let next = current.next;
+      current.next = prev;
+      prev = current;
+      current = next;
     }
     this.head = prev;
   }

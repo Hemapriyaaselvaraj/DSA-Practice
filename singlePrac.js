@@ -132,38 +132,35 @@ class SingleLinkedList {
     }
   }
 
-  findMiddle(){
+  findMiddle() {
     let count = 0;
     let current = this.head;
-    if(!this.head){
-        return;
+    if (!this.head) {
+      return;
     }
-    while(current){
-        count++;
-        current=current.next;
+    while (current) {
+      count++;
+      current = current.next;
     }
     current = this.head;
-    for(let i=1;i<=Math.floor(count/2);i++){
-        current = current.next;
+    for (let i = 1; i <= Math.floor(count / 2); i++) {
+      current = current.next;
     }
     return current;
   }
 
-
   //OR
 
-
-  findMid(){
+  findMid() {
     let slow = this.head;
     let fast = this.head;
 
-    while(fast && fast.next){
-        slow = slow.next;
-        fast = fast.next.next;
+    while (fast && fast.next) {
+      slow = slow.next;
+      fast = fast.next.next;
     }
     return slow;
   }
-
 
   reverseList() {
     if (!this.head) {
@@ -178,6 +175,88 @@ class SingleLinkedList {
       current = next;
     }
     this.head = prev;
+  }
+
+  arrayToLL(arr) {
+    for (let val of arr) {
+      let newNode = new Node(val);
+      if (!this.head) {
+        this.head = newNode;
+      } else {
+        let current = this.head;
+        while (current.next) {
+          current = current.next;
+        }
+        current.next = newNode;
+      }
+    }
+  }
+
+  LLtoArr() {
+    let arr = [];
+    if (!this.head) {
+      return [];
+    }
+    let current = this.head;
+    while (current) {
+      arr.push(current.value);
+      current = current.next;
+    }
+    return arr;
+  }
+
+  sumOfAll() {
+    let sum = 0;
+    if (!this.head) {
+      return;
+    }
+    let current = this.head;
+    while (current) {
+      sum += current.value;
+      current = current.next;
+    }
+    return sum;
+  }
+
+  sumOfEven() {
+    let sum = 0;
+    if (!this.head) {
+      return 0;
+    }
+    let current = this.head;
+    while (current) {
+      if (current.value % 2 === 0) {
+        sum += current.value;
+      }
+      current = current.next;
+    }
+    return sum;
+  }
+
+  removeEven(){
+    if(!this.head){
+        return;
+    }
+    while(this.head && this.head.value%2 === 0){
+        this.head = this.head.next;
+    }
+    let current = this.head;
+    while(current && current.next){
+        if(current.next.value%2 === 0){
+        current.next = current.next.next;
+        }else{
+        current=current.next;
+        }
+    }
+  }
+
+  removeDuplicate(){
+    let p1 = this.head;
+    let p2 = this.head.next;
+    if(!this.head){
+        return;
+    }
+    
   }
 
   printList() {

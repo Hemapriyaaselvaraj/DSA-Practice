@@ -233,32 +233,86 @@ class SingleLinkedList {
     return sum;
   }
 
-  removeEven(){
-    if(!this.head){
-        return;
+  removeEven() {
+    if (!this.head) {
+      return;
     }
-    while(this.head && this.head.value%2 === 0){
-        this.head = this.head.next;
+    while (this.head && this.head.value % 2 === 0) {
+      this.head = this.head.next;
     }
     let current = this.head;
-    while(current && current.next){
-        if(current.next.value%2 === 0){
+    while (current && current.next) {
+      if (current.next.value % 2 === 0) {
         current.next = current.next.next;
-        }else{
-        current=current.next;
-        }
+      } else {
+        current = current.next;
+      }
     }
   }
 
-  removeDuplicate(){
-    let p1 = this.head;
-    let p2 = this.head.next;
-    if(!this.head){
-        return;
+  removeDuplicate() {
+    if (!this.head) return;
+    let seen = new Set();
+    let current = this.head;
+    seen.add(current.value);
+
+    while (current.next) {
+      if  (seen.has(current.next.value)) {
+        current.next = current.next.next;
+      } else {
+        seen.add(current.next.value);
+        current = current.next;
+      }
     }
-    
   }
 
+  detectCycle(){
+    if(!this.head) return;
+    let slow = this.head;
+    let fast = this.head;
+    while(fast && fast.next){
+      slow = slow.next;
+      fast = fast.next.next;
+      if(slow === fast){
+        return true;
+      }
+    }
+    return false;
+  }
+
+  removeNthFromStart(n){
+    if(!this.head) return;
+    if(n===1){
+      this.head = this.head.next;
+      return;
+    }
+    let current = this.head;
+    for(let i=1;i<n-1;i++){
+      current=current.next;
+    }
+    current.next = current.next.next;
+  }
+
+  removeNthFromEnd(n){
+    if(!this.head) return;
+    let count = 0;
+    let current = this.head;
+    while(current){
+      count++;
+      current=current.next;
+    }
+    if(n===count){
+      this.head = this.head.next;
+      return;
+    }
+    current=this.head;
+    let pos = count-n;
+    for(let i=1;i<pos;i++){
+      current=current.next;
+    }
+    current.next=current.next.next;
+  }
+ 
   printList() {
     let current = this.head;
     while (current) {
@@ -275,3 +329,6 @@ sl.append(40);
 sl.append(50);
 sl.prepend(5);
 sl.printList();
+
+
+//remove nth from end

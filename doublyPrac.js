@@ -201,4 +201,16 @@ class DoublyLinkedList {
     this.head = this.tail;
     this.tail = temp;
   }
+
+  findMiddleNode(){
+    if(!this.head) return;
+    let current = this.head;
+    let count = 0;
+    while(current){
+        count++;
+        current = current.next;
+    }
+    let mid = Math.floor(count/2);
+    current = 
+  }
 }

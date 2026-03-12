@@ -92,33 +92,33 @@ class DoublyLinkedList {
 
   //OR - if we want to delete a value but donno where it is, need to handle edge cases
 
-  removeValue(value){
-    if(!this.head) return;
-    if(this.head.value === value){
-        if(this.head === this.tail){
-            this.head = null;
-            this.tail = null;
-            return;
-        }
-        this.head = this.head.next;
-        this.head.prev = null;
+  removeValue(value) {
+    if (!this.head) return;
+    if (this.head.value === value) {
+      if (this.head === this.tail) {
+        this.head = null;
+        this.tail = null;
         return;
+      }
+      this.head = this.head.next;
+      this.head.prev = null;
+      return;
     }
     let current = this.head;
-    while(current){
-        if(current.value === value){
-            let prev = current.prev;
-            let next = current.next;
-            if(next){
-                prev.next = next;
-                next.prev = prev;
-            }else{
-                this.tail = prev;
-                prev.next = null;
-            }
-            return;
+    while (current) {
+      if (current.value === value) {
+        let prev = current.prev;
+        let next = current.next;
+        if (next) {
+          prev.next = next;
+          next.prev = prev;
+        } else {
+          this.tail = prev;
+          prev.next = null;
         }
-        current = current.next;
+        return;
+      }
+      current = current.next;
     }
   }
 
@@ -187,30 +187,125 @@ class DoublyLinkedList {
     }
   }
 
-  reverse(){
-    if(!this.head) return;
+  reverse() {
+    if (!this.head) return;
     let current = this.head;
-    while(current){
-       let temp = current.next;
-       current.next = current.prev;
-       current.prev = temp;
+    while (current) {
+      let temp = current.next;
+      current.next = current.prev;
+      current.prev = temp;
 
-       current = temp;
+      current = temp;
     }
     temp = this.head;
     this.head = this.tail;
     this.tail = temp;
   }
 
-  findMiddleNode(){
-    if(!this.head) return;
+  findMiddleNode() {
+    if (!this.head) return;
     let current = this.head;
     let count = 0;
-    while(current){
-        count++;
-        current = current.next;
+    while (current) {
+      count++;
+      current = current.next;
     }
-    let mid = Math.floor(count/2);
-    current = 
+    let mid = Math.floor(count / 2);
+    current = this.head;
+    for (let i = 0; i < mid; i++) {
+      current = current.next;
+    }
+    return current;
   }
-}
+
+  //OR Two pointer method
+
+  findMidNode() {
+    if (!this.head) return null;
+    let slow = this.head;
+    let fast = this.head;
+    while (fast && fast.next) {
+      slow = slow.next;
+      fast = fast.next.next;
+    }
+    return slow;
+  }
+
+  swapFirstLast() {
+    if (!this.head || this.head === this.tail) return;
+
+    let temp = this.tail.value;
+    this.tail.value = this.head.value;
+    this.head.value = temp;
+  }
+
+  FindMax() {
+    if (!this.head) return;
+    let current = this.head;
+    let max = current.value;
+    while (current) {
+      if (current.value > max) {
+        max = current.value;
+      }
+      current = current.next;
+    }
+    return max;
+  }
+
+  FindMin() {
+    if (!this.head) return;
+    let current = this.head;
+    let min = current.value;
+    while (current) {
+      if (current.value < min) {
+        min = current.value;
+      }
+      current = current.next;
+    }
+    return min;
+  }
+
+  RemoveDupWhileAppend(value) {
+    let newNode = new Node(value);
+    if (!this.head) {
+      this.head = newNode;
+      this.tail = newNode;
+      return;
+    }
+    let current = this.head;
+    while (current) {
+      if (current.value === value) {
+        return;
+      }
+      current = current.next;
+    }
+    this.tail.next = newNode;
+    newNode.prev = this.tail;
+    this.tail = newNode;
+  }
+
+  removeDuplicate() {
+    if(!this.head) return;
+    let current = this.head;
+    let seen = new Set();
+    while(current){
+        let nextNode = current.next;
+        if(seen.has(current.value)){
+            let prev = current.prev;
+            let next = current.next;
+
+            if(next){
+                prev.next = next;
+                next.prev = prev;
+            }else{
+                prev.next = null;
+                this.tail = prev;
+            }
+            }else{
+                seen.add(current.value);
+            }
+            current = nextNode;
+        }
+    }
+  }
+
